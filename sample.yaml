@@ -1,0 +1,35 @@
+sample:
+  name: HMI-Actuator BLE Demo
+  description: |
+    Low-latency BLE demo for HMI-to-Actuator communication using
+    Shorter Connection Intervals (SCI) on nRF54L15/L10/L05.
+common:
+  sysbuild: true
+  tags:
+    - bluetooth
+    - sci
+    - low-latency
+tests:
+  sample.bluetooth.hmi_actuator_demo:
+    platform_allow:
+      - nrf54l15dk/nrf54l15/cpuapp
+      - nrf54l15dk/nrf54l10/cpuapp
+      - nrf54l15dk/nrf54l05/cpuapp
+    integration_platforms:
+      - nrf54l15dk/nrf54l15/cpuapp
+  sample.bluetooth.hmi_actuator_demo.dfu:
+    platform_allow:
+      - nrf54l15dk/nrf54l10/cpuapp
+      - nrf54l15dk/nrf54l05/cpuapp
+    extra_args:
+      - CONFIG_BOOTLOADER_MCUBOOT=y
+      - -DSB_CONFIG_BOOTLOADER_MCUBOOT=y
+    integration_platforms:
+      - nrf54l15dk/nrf54l10/cpuapp
+  sample.bluetooth.hmi_actuator_demo.coded_phy:
+    platform_allow:
+      - nrf54l15dk/nrf54l15/cpuapp
+    extra_args:
+      - EXTRA_CONF_FILE=prj_coded_phy.conf
+    integration_platforms:
+      - nrf54l15dk/nrf54l15/cpuapp

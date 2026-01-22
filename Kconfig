@@ -1,0 +1,20 @@
+#
+# Copyright (c) 2025 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+menu "HMI-Actuator Demo Configuration"
+
+config HMI_ACTUATOR_CODED_PHY
+	bool "Enable Coded PHY option for long range"
+	default n
+	depends on BT_CTLR_PHY_CODED
+	help
+	  Enable the option to use Coded PHY (LE Coded) for
+	  long range communication. This reduces throughput
+	  but significantly extends range.
+
+endmenu
+
+source "Kconfig.zephyr"

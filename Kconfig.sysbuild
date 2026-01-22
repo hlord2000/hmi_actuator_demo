@@ -1,0 +1,15 @@
+#
+# Copyright (c) 2025 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config HMI_ACTUATOR_MCUBOOT
+	bool "Enable MCUboot for DFU support"
+	default n
+	help
+	  Enable MCUboot bootloader for firmware update capability.
+	  This is especially useful for nRF54L10/nRF54L05 targets
+	  which have dual image slots in internal flash.
+
+source "${ZEPHYR_BASE}/share/sysbuild/Kconfig"

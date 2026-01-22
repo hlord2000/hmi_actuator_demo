@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) 2025 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+/ {
+	/*
+	 * Latency test GPIO - directly accessible on the DK header
+	 * P1.00 is available on the expansion header
+	 * Connect oscilloscope here to measure end-to-end latency
+	 */
+	latency_test_gpio {
+		compatible = "gpio-leds";
+		latencytest: latency_test {
+			gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+			label = "Latency Test GPIO";
+		};
+	};
+
+	aliases {
+		latencytest = &latencytest;
+	};
+};
